@@ -1,37 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌿 Instituto Casa - Chatbot de Apoio Emocional
 
-## Getting Started
+![Instituto Casa Banner](https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&q=80&w=1200&h=400)
 
-First, run the development server:
+O **Instituto Casa** é uma plataforma experimental de apoio emocional que utiliza Inteligência Artificial de ponta para oferecer uma escuta acolhedora, empática e humanizada. Este projeto demonstra a integração avançada do **Vercel AI SDK 6.0** com o ecossistema Google Gemini.
 
+## ✨ Diferenciais
+
+- **💬 UI Message Stream (v6)**: Implementação do protocolo mais moderno para streaming de mensagens, suportando blocos de texto, raciocínio (reasoning) e metadados em tempo real.
+- **🛡️ Model Hub (Resiliência)**: Sistema de fallback automático que alterna entre modelos (`Gemini 2.0 Flash`, `1.5 Pro`, etc.) em caso de falha de cota ou erro de API.
+- **🧠 Normalização de Mensagens**: Camada de backend que garante a compatibilidade entre estados locais e os requisitos estritos dos modelos generativos.
+- **🎨 Design Acolhedor**: Interface focada no bem-estar, com interações suaves e tipografia otimizada.
+
+## 🛠️ Stack Tecnológica
+
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **AI SDK**: [Vercel AI SDK 6.0](https://sdk.vercel.ai/)
+- **Modelos**: [Google Gemini API](https://ai.google.dev/) (via `@ai-sdk/google`)
+- **Estilização**: Tailwind CSS & Framer Motion
+- **Tipografia**: Geist Sans / Outfit
+
+## 🚀 Como Começar
+
+### Pré-requisitos
+- Node.js 18+
+- Uma chave de API do [Google AI Studio](https://aistudio.google.com/)
+
+### Instalação
+
+1. Clone o repositório:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/jonatasbernardos/ia_para_devs.git
+cd ia_para_devs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instale as dependências:
+```bash
+pnpm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Configure as variáveis de ambiente (`.env`):
+```env
+GOOGLE_GENERATIVE_API_KEY=sua_chave_aqui
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Inicie o servidor de desenvolvimento:
+```bash
+pnpm dev
+```
 
-## Learn More
+## 🏗️ Arquitetura
 
-To learn more about Next.js, take a look at the following resources:
+### Hub de Modelos (`src/lib/ai/model-hub.ts`)
+Para garantir que a aplicação nunca pare, implementamos um `streamTextWithFallback`. Se um modelo atingir o limite de requisições ou falhar, o sistema tenta automaticamente o próximo da lista:
+1. `gemini-2.0-flash` (Principal)
+2. `gemini-1.5-flash-latest` (Fallback rápido)
+3. `gemini-1.5-pro-latest` (Fallback inteligente)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Rota de Chat (`src/app/api/chat/route.ts`)
+A rota de API foi migrada para o protocolo `toUIMessageStreamResponse`, permitindo que o frontend receba partes granulares da mensagem, incluindo avisos de erro renderizáveis dentro do chat.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚖️ Aviso Legal
+Esta ferramenta é um **apoio emocional complementar** e não substitui o acompanhamento psicológico ou psiquiátrico profissional. Em caso de crise, procure o CVV (188) ou serviços de emergência.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# ia_para_devs
+---
+Desenvolvido com ❤️ para o **Instituto Casa**.
